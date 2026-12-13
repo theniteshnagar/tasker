@@ -3,9 +3,12 @@ import { Stack } from "expo-router";
 export default function RootLayout() {
   return <Stack>
     <Stack.Screen
-      name="index"
+      name="(tabs)"
       options={{
-        title: "Tasker",
-      }} />
+        headerTitle: "Tasker",
+        statusBarStyle: "dark",
+        headerShown: false,
+      }}
+     />
   </Stack>;
 }
