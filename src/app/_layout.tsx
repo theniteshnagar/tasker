@@ -1,13 +1,12 @@
-import { Stack } from "expo-router";
+import { Stack, ThemeProvider } from "expo-router";
 
 export default function RootLayout() {
   return <Stack>
     <Stack.Screen
-      name="(tabs)"
+      name="index"
       options={{
-        headerTitle: "Tasker",
+        title: "Tasker",
         statusBarStyle: "dark",
-        headerShown: false,
       }}
      />
   </Stack>;
