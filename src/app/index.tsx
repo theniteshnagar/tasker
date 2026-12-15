@@ -31,7 +31,7 @@ export default function Index() {
         if (savedTodos) {
           setTodoList(JSON.parse(savedTodos));
         }
-      } catch (error) {
+      } catch {
         Alert.alert("Error", "Failed to load todos");
       } finally {
         setLoading(false);
@@ -42,17 +42,17 @@ export default function Index() {
   }, []);
 
   useEffect(() => {
+    if (loading) return;
+
     const saveTodos = async () => {
       try {
-        AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(todoList));
-      } catch (error) {
+        await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(todoList));
+      } catch {
         Alert.alert("Error", "Failed to save todo");
       }
-
-      if (!loading) {
-        saveTodos();
-      }
     };
+
+    void saveTodos();
   }, [todoList, loading]);
 
   const addTodo = () => {
